@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore três incidentes fictícios na central de investigação do AEGION AI, projeto de segurança defensiva para Windows.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AEGION AI · Demonstração interativa</title>
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><div class="wrap line">
+<svg width="44" height="40" viewBox="0 0 46 40" fill="none" stroke="#36e0e2" stroke-width="3" stroke-linejoin="round"><path d="M18 7Q30 1 43 7Q42 25 30 34L24 29M4 8H17L23 14H29M0 18H21M4 27H16L24 20H34M9 34H18L25 27H31"/></svg>
+<strong>AEGION <em>AI</em></strong><span class="divider"></span><span class="subtitle">Central de investigação</span>
+<span class="lab">DEMO · DADOS FICTÍCIOS</span></div></header>
+<main class="wrap">
+<div class="intro"><div><small>SEGURANÇA DEFENSIVA &nbsp; / &nbsp; WINDOWS</small>
+<h1>Investigue um incidente</h1>
+<p>Escolha um cenário e avance pelos eventos para entender a decisão do sistema.</p></div>
+<a href="https://github.com/claudineyanjosCR7/aegion-ai-demo" rel="noreferrer">Sobre o projeto ↗</a></div>
+<nav aria-label="Cenários"><button aria-pressed="true">Acesso suspeito</button><button aria-pressed="false">Detecção de vírus</button><button aria-pressed="false">Alterações em massa</button></nav>
+<div class="board">
+<section class="events"><h2>Linha do tempo</h2><div id="list"></div></section>
+<section class="center"><h2>Grafo de investigação <span id="counter"></span></h2>
+<div class="map">
+<svg id="graph" viewBox="0 0 540 360" aria-label="Relações entre o computador, a origem, o alvo e a fonte de evidência">
+<defs>
+<symbol id="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20H23"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22Q4 14 12 14T20 22"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 13H16M9 17H14"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L21 5Q21 17 12 22Q3 17 3 5Z M8 11L11 14L16 9"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 2L23 21H1ZM12 9V14M12 17V18"/></symbol>
+</defs>
+<circle cx="270" cy="174" r="131" class="orbit"/><circle cx="270" cy="174" r="84" class="orbit"/>
+<g id="nodes"></g></svg>
+<div class="hint">Selecione um nó para ver os detalhes.</div></div>
+<div class="controls"><button id="reset">Reiniciar</button><button id="next">Próximo evento →</button></div>
+</section>
+<section class="details" aria-live="polite"><h2>Análise do evento</h2><div class="pad">
+<small id="level"></small><h3 id="title"></h3><p id="evidence"></p>
+<div class="action"><b>Orientação do AEGION</b><p id="advice"></p></div>
+<div class="entity"><small>ENTIDADE SELECIONADA</small><h4 id="name"></h4><p id="info"></p></div>
+</div></section></div>
+<footer>Simulação no navegador. Nenhum acesso ao computador, coleta de dados ou ação de bloqueio.</footer>
+</main>
+</body></html>
