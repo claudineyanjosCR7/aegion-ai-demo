@@ -38,6 +38,20 @@ const cases = [
       ['14:30:10',3,'DEFCON 3','Possível ransomware','O volume de mudanças superou o limite do exemplo. Não há evidência suficiente para confirmar criptografia.','Identifique o processo responsável e preserve as cópias de segurança.'],
       ['14:31:00',4,'Revisão','Atividade reconhecida','Neste cenário, o analista confirmou uma conversão de documentos previamente autorizada.','Registre a justificativa e continue observando a pasta. Nenhum bloqueio foi aplicado.']
     ]
+  },
+  {
+    domainMatch: true,
+    nodes: [
+      ['mail','E-mails','O Mail Guard agrupou três mensagens de aviso.example pelo domínio declarado do remetente. Uma delas está no spam.'],
+      ['net','Sites','O navegador consultou aviso.example. Uma consulta DNS pode ocorrer em segundo plano.'],
+      ['shield','Sysmon','O evento 22 registra uma consulta DNS e o processo que a iniciou. Ele não registra um clique.']
+    ],
+    events: [
+      ['15:06:00',1,'Observação','E-mail em análise','Uma das três mensagens de aviso.example está no spam. O domínio declarado não confirma a identidade do remetente.','Confira se a mensagem era esperada. Evite abrir links durante a análise.'],
+      ['15:06:12',2,'Observação','Consulta do navegador','O Sysmon registrou uma consulta DNS do navegador para aviso.example.','Selecione Sysmon no grafo para entender o que o registro comprova.'],
+      ['15:06:13',3,'Revisão','Mesmo domínio','A linha entre E-mails e Sites indica que o domínio do remetente coincide com o da consulta. Isso não comprova uma visita nem um clique.','Compare os horários com o histórico de navegação e confirme a atividade com a pessoa responsável.'],
+      ['15:07:00',4,'Revisão','Clique não confirmado','Os registros disponíveis não mostram se a pessoa abriu o link ou forneceu dados.','Registre a coincidência como indício e mantenha a mensagem em análise.']
+    ]
   }
 ];
 const el = id => document.getElementById(id);
@@ -51,6 +65,9 @@ function draw(selected) {
     ['alert','Incidente',event[3] + '. ' + event[4]]];
   const lines = positions.slice(1).map(([x,y],i) =>
     `<path d="M270 174L${x} ${y}" class="edge ${selected===i+1?'lit':''}"/>`);
+  if (data.domainMatch && step>=2) {
+    lines.push('<path d="M132 71H406" class="edge lit match"><title>Mesmo domínio · clique não confirmado</title></path>');
+  }
   const points = nodes.map(([icon,name],i)=>{
     const [x,y]=positions[i];
     return `<g class="node ${i===selected?'active':''} ${i===4&&step>0?'warn':''}" transform="translate(${x} ${y})"
@@ -62,7 +79,7 @@ function draw(selected) {
   function select(i) {
     el('name').textContent=nodes[i][1];
     el('info').textContent=nodes[i][2];
-    document.querySelectorAll('.edge').forEach((line,j)=>line.classList.toggle('lit',i===j+1));
+    document.querySelectorAll('.edge:not(.match)').forEach((line,j)=>line.classList.toggle('lit',i===j+1));
     document.querySelectorAll('.node').forEach((point,j)=>{
       point.classList.toggle('active',i===j);
       point.setAttribute('aria-pressed',i===j);
